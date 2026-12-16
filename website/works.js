@@ -113,18 +113,18 @@ export const works = [
   {
     "id": "fireplace",
     "preview": "/assets/experiments/fireplace.webp",
-    "title": "Generative Fireplace",
+    "title": "The Dreaming Fire · Astra 6.3",
     "shortTitle": "The Dreaming Fire",
-    "category": "Ember · The Dreaming Fire",
+    "category": "Astra 6.3 · Generative fireplace",
     "section": "experiments",
     "images": [],
     "poster": "fire",
     "description": "An ever-changing fireplace in which dancers, duelling knights, creatures and fleeting worlds emerge from the flames. Stay a little longer. The next thing you see may already be disappearing.",
-    "live": "/art/fireplace/index.html",
-    "source": "/art/fireplace/index.html",
-    "sourceLabel": "Open the live fireplace",
+    "live": "/art/fireplace-astra-6-3/index.html",
+    "source": "/art/fireplace-astra-6-3/index.html",
+    "sourceLabel": "Open Astra 6.3",
     "credit": "Artwork and generative experience by Ralgo.",
-    "extraLinks": []
+    "extraLinks": [{"url":"/art/fireplace/index.html","label":"Archive · Ember, the original Dreaming Fire"}]
   },
   {
     "id": "wild",
