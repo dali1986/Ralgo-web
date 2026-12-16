@@ -139,7 +139,7 @@ button:focus-visible, .scroller:focus-visible { outline: 2px solid var(--ochre);
 
 <header class="masthead gutter">
   <div>
-    <p class="eyebrow">The past ten years, embroidered in <span data-count>44</span> scenes</p>
+    <p class="eyebrow">The past ten years, embroidered in <span data-count>45</span> scenes</p>
     <h1>The Machine Tapestry</h1>
     <p class="dek">The past ten years of artificial intelligence, from a broken oath to the race for superintelligence, stitched in code in the manner of the Bayeux Tapestry.</p>
   </div>
@@ -167,7 +167,7 @@ button:focus-visible, .scroller:focus-visible { outline: 2px solid var(--ochre);
 </div>
 
 <section class="label gutter" aria-live="polite">
-  <div class="label-meta"><span id="sceneNo">Scene 1 of 44</span><span id="sceneYear">2015</span><button id="copylink" type="button" class="linkbtn">Copy link to this scene</button><span class="toast" id="toast" role="status" hidden></span></div>
+  <div class="label-meta"><span id="sceneNo">Scene 1 of 45</span><span id="sceneYear">2015</span><button id="copylink" type="button" class="linkbtn">Copy link to this scene</button><span class="toast" id="toast" role="status" hidden></span></div>
   <div class="label-text">
     <p class="latin" id="latin">WHERE THEY SWORE TO MAKE THE MACHINE FOR ALL</p>
     <p class="note" id="note"></p>
@@ -865,6 +865,7 @@ function person(g, x, o = {}) {
     if (o.mouth) { const mo = 0.5 + 0.5 * Math.abs(Math.sin(aph(off, 2))); g.fill([[hc[0] + 11.6, hc[1] + 5.4], [hc[0] + 7.4, hc[1] + 6.4], [hc[0] + 10.9, hc[1] + 6.8 + 2.6 * mo]], PAL.rust, { out: PAL.rust, ow: 0.8, ang: 0 }); }
     if (!noHair && hs === 'fringe') g.fill(arc(hc[0], hc[1], hr + 2.4, hr + 2.4, 128 * D, 214 * D, 9).concat(arc(hc[0], hc[1], hr - 2.2, hr - 2.2, 206 * D, 136 * D, 7)), hair, { out, ow: 1.1, ang: 1.2 });
     else if (!noHair && hs === 'shaved') g.fill(arc(hc[0], hc[1], hr + 1.3, hr + 1.3, 196 * D, 318 * D, 10).concat(arc(hc[0], hc[1], hr - 1.1, hr - 1.1, 314 * D, 200 * D, 8)), hair, { out, ow: 0.9, ang: 0.8 });
+    else if (!noHair && hs === 'curls') { g.fill(arc(hc[0], hc[1], hr + 3.4, hr + 3.6, 148 * D, 322 * D, 12).concat([[hc[0] + 3, hc[1] - 6], [hc[0] - 5, hc[1] + 3]]), hair, { out, ow: 1.2, ang: 0.8 }); for (let q = 0; q < 7; q++) { const qa = (164 + q * 24) * D; g.stem(circ(hc[0] + Math.cos(qa) * (hr + 1.8), hc[1] + Math.sin(qa) * (hr + 1.8), 2.1, 8), mixHex(hair, 0.4), 0.8, true); } }
     else if (!noHair && hs === 'swept') g.fill(arc(hc[0], hc[1], hr + 4, hr + 4.5, 158 * D, 300 * D, 11).concat([[hc[0] + hr + 5, hc[1] - hr + 1], [hc[0] + hr + 1, hc[1] - 4], [hc[0] + 6, hc[1] - 6]], arc(hc[0], hc[1], hr - 1.2, hr - 1.2, 300 * D, 170 * D, 7)), hair, { out, ow: 1.2, ang: 0.3 });
     else if (!noHair) {
       const H = hs === 'norman'
@@ -3497,6 +3498,94 @@ function backRank(g, xs, o = {}) {
    Motion loops once a second over eight frames (ANIM_T 0…7/8): pose 'walk'/'run', mouth: true, act: n, or osc(amplitude, phase, whole cycles).
    Before publishing, render all eight frames of the new scene and check nothing crosses the caption. */
 const LATER = [
+  {
+    w: 1760, year: 'November 2026', era: 6, mood: 'bright',
+    cap: [['HERE ANTHROPIC RINGS THE BELL OF THE MARKET', 60, 600], ['AND THE MACHINE IS WEIGHED AGAINST GOLD', 680, 560], ['BUT THE TRUSTEES KEEP THE KEY', 1250, 460]],
+    note: 'On 19 November 2026 Anthropic began trading on Nasdaq under the ticker ANT, and Dario and Daniela Amodei rang the opening bell. Priced the night before at $83 a share, above its range, the offering raised about $81 billion, by most counts the largest share sale yet, and valued the company at about $1.5 trillion. The shares opened at $111.50 and closed the first day at $97.17. The Long-Term Benefit Trust can still elect a majority of the board.',
+    who: [
+      ['Nasdaq MarketSite in Times Square, where Anthropic listed as ANT', [100, G - 250, 440, G]],
+      ['Dario Amodei, chief executive, rings the opening bell', [455, G - 210, 530, G]],
+      ['The opening bell, 19 November 2026', [512, G - 250, 580, G - 186]],
+      ['Daniela Amodei, president, telling those uneasy about AI that it needs their voice', [645, G - 200, 735, G]],
+      ['Buyers: orders came in for about seven times the shares on offer', [770, G - 210, 1060, G]],
+      ['The machine weighed against gold: about $1.5 trillion at the $83 offer price', [1090, G - 250, 1380, G - 120]],
+      ['The Long-Term Benefit Trust, which can elect a majority of the board', [1440, G - 200, 1630, G]]
+    ],
+    draw(g) {
+      const t = ANIM_T * TAU, sw = Math.sin(t);
+      tree(g, 45);
+      /* the market hall, its band a running ticker */
+      hall(g, 100, 340, 250, { n: 3, roofType: 'dome', c1: PAL.teal, c2: PAL.ochre, band: PAL.indigo, roof: PAL.sage, wall: PAL.buff, name: ' ' });
+      const bandY = 281, x0 = 108, x1 = 432, step = 118;
+      for (let k = -1; k < 4; k++) {
+        const tx = x0 + 6 + k * step - ANIM_T * step, wA = textW('ANT', 15), wB = textW('+17%', 15);
+        if (tx < x0 || tx + wA + 8 + wB > x1) continue;
+        stitchText(g, 'ANT', tx, bandY + 6.5, 15, { col: PAL.ochre, weight: 800 });
+        stitchText(g, '+17%', tx + wA + 8, bandY + 6.5, 15, { col: PAL.linen, weight: 800 });
+      }
+      /* the bell in its timber frame, swinging */
+      const BX = 548, BY = G - 242, th = 0.3 * sw;
+      g.fill(rect(468, BY - 8, 160, 9), PAL.rust, { ang: 0, ow: 1.3 });
+      for (const px of [478, 618]) { g.fill(rect(px - 5, BY, 10, G - BY - 4), PAL.rust, { ang: Math.PI / 2, ow: 1.2 }); g.stem([[px, BY + 30], [px + (px < BX ? 22 : -22), BY + 2]], PAL.rust, 2.2); g.fill(rect(px - 12, G - 8, 24, 8), PAL.ochre, { ang: 0, ow: 1 }); }
+      g.save(); g.translate(BX, BY); g.rotate(th);
+      g.fill(rect(-30, -1, 60, 7), PAL.rust, { ang: 0, ow: 1.1 });
+      g.fill(smooth([[-6, 5], [-9, 12], [-11, 26], [-15, 40], [-23, 49], [23, 49], [15, 40], [11, 26], [9, 12], [6, 5]], true, 3), PAL.ochre, { ang: 0.2, ow: 1.5, out: PAL.rust });
+      g.stem([[-20, 44], [20, 44]], PAL.rust, 1.8); g.stem([[-12, 22], [12, 22]], PAL.rust, 1.2);
+      g.save(); g.translate(0, 12); g.rotate(-th * 0.9); g.stem([[0, 0], [0, 40]], PAL.ink, 1.6); g.dot(0, 42, 4, PAL.terra); g.restore();
+      g.restore();
+      const lever = [BX - 30 * Math.cos(th) - 2 * Math.sin(th), BY - 30 * Math.sin(th) + 2 * Math.cos(th)];
+      const ring = Math.abs(sw);
+      for (let k = 1; k <= 3; k++) if (ring > k * 0.24) for (const s of [-1, 1]) g.stem(arc(BX, BY + 30, 40 + k * 11, 32 + k * 8, s > 0 ? -0.6 : Math.PI - 0.5, s > 0 ? 0.5 : Math.PI + 0.6, 6), k % 2 ? PAL.ochre : PAL.terra, 1.3);
+      /* Dario pulls the rope; Daniela turns to the people */
+      const d = cast(g, 'dario', 490, { armF: [152 - 14 * sw, 18], armB: [140 - 14 * sw, 30], look: 1 });
+      const mid = lerp(lever, d.hf, 0.5);
+      g.stem(smooth([lever, [mid[0] - 2, mid[1]], d.hf, [d.hf[0] + 1, d.hf[1] + 22], [d.hf[0] - 4, d.hf[1] + 44]], false, 4), PAL.buff, 2.2);
+      g.stem([lever, d.hb], PAL.buff, 2);
+      cast(g, 'daniela', 690, { armF: [150, 10], armB: [30, 20], mouth: true, open: true });
+      /* the buyers come with their gold */
+      backRank(g, [810, 900, 990], { arms: [UP, [150, 10], HEAD], lift: 18, s: 0.84, seed: 4, extra: { mouth: true } });
+      const a = person(g, 790, P(2, { pose: 'walk', armF: [150, 70], armB: [20, 30], hat: 'cap', capC: PAL.teal }));
+      sack(g, a.hf[0] + 2, a.hf[1] + 4, 1.05, PAL.buff);
+      const b = person(g, 875, P(5, { gown: true, veilC: PAL.ochre, armF: [140, 30], armB: DOWN, mouth: true }));
+      coins(g, b.hf[0] + 3, b.hf[1] - 4, 3);
+      const c = person(g, 975, P(1, { armF: [128, 22], armB: [104, 40], hat: 'cap', capC: PAL.terra }));
+      /* the great balance */
+      const SX = 1222, SY = G - 252, tb = 0.035 * Math.sin(t + 0.9), half = 126, ca = Math.cos(tb), sa = Math.sin(tb);
+      const E = s => [SX + s * half * ca, SY + s * half * sa];
+      g.fill(rect(SX - 22, G - 12, 44, 12), PAL.rust, { ang: 0, ow: 1.2 });
+      g.fill(rect(SX - 4, SY + 4, 8, G - SY - 16), PAL.rust, { ang: Math.PI / 2, ow: 1.2 });
+      const nx = -sa * 4, ny = ca * 4, L = E(-1), R2 = E(1);
+      g.fill([[L[0] - nx, L[1] - ny], [R2[0] - nx, R2[1] - ny], [R2[0] + nx, R2[1] + ny], [L[0] + nx, L[1] + ny]], PAL.ochre, { ang: tb, ow: 1.3, out: PAL.rust });
+      g.dot(SX, SY - 6, 5, PAL.ochre); g.fill([[SX - 6, SY - 2], [SX + 6, SY - 2], [SX, SY - 30]], PAL.rust, { ang: 0, ow: 1 });
+      const pan = (e, fill) => {
+        const py = e[1] + 96;
+        g.stem([[e[0], e[1] + 3], [e[0] - 30, py]], PAL.ink, 1.2); g.stem([[e[0], e[1] + 3], [e[0] + 30, py]], PAL.ink, 1.2);
+        g.dot(e[0], e[1] + 3, 2.4, PAL.rust);
+        fill(e[0], py);
+        g.fill(arc(e[0], py, 34, 13, 0, Math.PI, 10), PAL.ochre, { ow: 1.3, out: PAL.rust, ang: 0 });
+      };
+      pan(L, (px, py) => {
+        for (let r = 0; r < 5; r++) for (let i = 0; i < 6 - r; i++) g.fill(ell(px - (5 - r) * 5.4 + i * 10.8 + (r % 2) * 2, py - 3 - r * 5.5, 6, 2.8, 12), PAL.ochre, { ow: 0.9, out: PAL.rust, ang: 0 });
+        g.fill(ell(px, py - 33, 6, 2.8, 12), PAL.ochre, { ow: 0.9, out: PAL.rust, ang: 0 });
+      });
+      pan(R2, (px, py) => machine(g, px + 4, { y: py - 1, s: 0.5, f: -1, pose: 'sit', armF: [70, 30], armB: [40, 20] }));
+      /* gold poured from a sack into the scale */
+      const mouth = [c.hf[0] + 10, c.hf[1] - 6];
+      g.fill(smooth([[c.hf[0] - 16, c.hf[1] + 10], [c.hf[0] - 22, c.hf[1] - 8], [c.hf[0] - 6, c.hf[1] - 18], [mouth[0], mouth[1] - 6], [mouth[0] + 4, mouth[1] + 4], [c.hf[0] + 2, c.hf[1] + 12]], true, 3), PAL.buff, { ow: 1.3, ang: 0.6 });
+      g.stem([[mouth[0] - 2, mouth[1] - 7], [mouth[0] + 5, mouth[1] + 4]], PAL.rust, 1.6);
+      const tgt = [L[0] - 4, L[1] + 58];
+      for (let i = 0; i < 4; i++) { const u = (i / 4 + ANIM_T) % 1, p = [lerp(mouth, tgt, u)[0], mouth[1] - 10 * Math.sin(u * Math.PI) + (tgt[1] - mouth[1]) * u * u + 4]; g.fill(ell(p[0], p[1], 5.4, 2.7, 10, u * 3), PAL.ochre, { ow: 0.9, out: PAL.rust, ang: 0 }); }
+      /* the trustees keep the key and the charter */
+      const k = person(g, 1470, P(3, { f: -1, hat: 'hood', hoodC: PAL.indigo, beard: true, beardC: PAL.linen, cloak: PAL.rust, armF: [72, 8], armB: [40, 20] }));
+      const [hx, hy] = k.hf;
+      g.stem(circ(hx + 9, hy - 1, 6.5, 12), PAL.ochre, 2.6, true);
+      g.stem([[hx + 2, hy - 1], [hx - 34, hy - 1]], PAL.ochre, 3);
+      g.fill([[hx - 34, hy - 1], [hx - 34, hy + 11], [hx - 28, hy + 11], [hx - 28, hy + 6], [hx - 24, hy + 6], [hx - 24, hy - 1]], PAL.ochre, { ang: 0, ow: 1, out: PAL.rust });
+      const s2 = person(g, 1600, P(4, { f: -1, armF: [60, 40], armB: [30, 30], look: 1 }));
+      scrollProp(g, s2.hf[0] - 30, s2.hf[1] - 20, 30, 26, { lines: true, lh: 5 });
+      tree(g, 1696, { s: 0.9 });
+    }
+  },
   /* NEXT SCENE GOES HERE */
 ];
 (function sewLater() {
@@ -3529,6 +3618,8 @@ const CAST = {
   trump: { label: 'Donald Trump', o: { hair: '#e0b04e', castHair: 'swept', tie: '#b33a2a', clean: true, shaven: true } },
   satya: { label: 'Satya Nadella', o: { castHair: 'shaved', hair: '#4a4540', glasses: true, beardC: '#7a746c', clean: true } },
   demis: { label: 'Demis Hassabis', o: { hair: '#2b2420', castHair: 'crop', clean: true, holding: true }, after: (g, p) => chessKnight(g, p.hf[0] + 1, p.hf[1] - 3, 0.9) },
+  dario: { label: 'Dario Amodei', o: { tunic: PAL.blue, sleeve: PAL.blue, leg: PAL.rust, hem: PAL.ochre, hair: '#3b2a21', castHair: 'curls', clean: true, shaven: true } },
+  daniela: { label: 'Daniela Amodei', o: { tunic: PAL.buff, leg: PAL.indigo, hem: PAL.terra, gown: true, veilC: PAL.sage } },
   jensen: { label: 'Jensen Huang', o: { tunic: '#45403c', sleeve: '#45403c', leg: PAL.ink, hem: '#6e675f', jacket: '#b3aa9c', hair: '#3a3632', castHair: 'crop', clean: true, shaven: true } }
 };
 /* for new scenes: castAs('sam', { f: -1, armF: POINT }) gives the options; cast(g, 'sam', x, {...}) draws the figure */
@@ -3556,7 +3647,8 @@ function cast(g, name, x, o = {}) { const keep = CASTING; CASTING = { [x]: name 
     'HERE THE NOBEL PRIZES': { 530: 'hinton', 770: 'demis' },
     'HERE THE NEW KING': { 335: 'trump' },
     'WHERE EVERYONE WANTS': { 1260: 'sam' },
-    'WHERE THE OLD LORD ACCUSES': { 210: 'elon', 1200: 'sam' }
+    'WHERE THE OLD LORD ACCUSES': { 210: 'elon', 1200: 'sam' },
+    'WHERE THE COUNCIL OF CLOTH BEASTS': { 980: 'daniela' }
   };
   for (const [pre, roles] of Object.entries(ROLES)) {
     const sc = SCENES.find(s => s.lat.startsWith(pre)); if (!sc) throw new Error('cast: missing ' + pre);
@@ -3845,6 +3937,62 @@ const MARGIN_REFS = {
     needle(g, m.hf[0] + 2, m.hf[1] - 4, 16, -0.5);
     g.stem(smooth([[m.hf[0] + 14, m.hf[1] - 12], [x + 60, MB - 62], [lx + 112 * s, ly + 16 * s], [lx + 121 * s, ly + 44 * s]], false, 6), PAL.terra, 1);
   },
+  /* ants, each carrying a coin: Anthropic's ticker is ANT (November 2026) */
+  ants(g, x0) {
+    g.save(); g.translate(x0, MB); g.scale(1.3, 1.3); g.translate(-x0, -MB); const x = x0;
+    g.fill(smooth([[x + 166, MB + 1], [x + 172, MB - 12], [x + 184, MB - 20], [x + 196, MB - 12], [x + 202, MB + 1]], true, 3), mixHex(PAL.rust, 0.2), { ang: 0.3, ow: 1 });
+    g.fill(ell(x + 184, MB - 5, 3.4, 4.2, 10), PAL.ink, { ang: 0, ow: 0.6 });
+    for (let i = 0; i < 6; i++) {
+      const ax = x + 14 + i * 26, ph = ANIM_T * TAU * 2 + i * 1.3, by = MB - 4;
+      for (let l = 0; l < 3; l++) for (const sd of [-1, 1]) { const sx = ax - 2 + l * 3, sw = Math.sin(ph + l * 2.1 + (sd > 0 ? Math.PI : 0)) * 3; g.stem([[sx, by - 4], [sx - 3 + l * 3 + sw, by - 1], [sx - 5 + l * 4 + sw, by + 4]], PAL.ink, 0.8); }
+      g.fill(ell(ax - 8, by - 6, 5.6, 4, 12, -0.15), PAL.ink, { ang: 0.4, ow: 0.6, out: PAL.rust });
+      g.fill(ell(ax, by - 6, 3.2, 2.4, 10), PAL.rust, { ang: 0, ow: 0.6, out: PAL.ink });
+      g.fill(circ(ax + 5.6, by - 7.5, 2.8, 10), PAL.ink, { ang: 0, ow: 0.6, out: PAL.rust });
+      g.stem([[ax + 7, by - 9.5], [ax + 9, by - 14], [ax + 12, by - 15]], PAL.ink, 0.7);
+      if (i % 3 !== 2) g.fill(ell(ax + 10, by - 14, 4.4, 2.2, 10), PAL.ochre, { ang: 0, ow: 0.7, out: PAL.rust });
+    }
+    g.restore();
+  },
+  /* Calypso, the horse Dario Amodei talks big decisions over with (TIME, December 2026) */
+  calypso(g, x) {
+    const nod = 1.5 * Math.sin(ANIM_T * TAU);
+    horse(g, x + 150, { f: -1, s: 0.34, y: MB, body: PAL.rust, legs: PAL.terra, legs2: PAL.indigo, mane: PAL.ink, tail: PAL.ink });
+    const d = cast(g, 'dario', x + 70, { s: 0.33, y: MB, armF: [104 + 6 * Math.sin(ANIM_T * TAU), 20], armB: [20, 20], mouth: true });
+    const hx = x + 104, hy = MB - 44 + nod, r = 1 + 0.18 * (0.5 + 0.5 * Math.sin(ANIM_T * TAU * 2));
+    g.fill(smooth([[hx, hy + 4 * r], [hx - 4.6 * r, hy - 0.6 * r], [hx - 3.6 * r, hy - 4 * r], [hx, hy - 2.2 * r], [hx + 3.6 * r, hy - 4 * r], [hx + 4.6 * r, hy - 0.6 * r]], true, 2), PAL.terra, { ang: 0, ow: 0.8, out: PAL.rust });
+    return d;
+  },
+  /* the year's portrait: TIME's 2026 Person of the Year */
+  poty(g, x) {
+    const L = x + 20, T = MB - 62, W = 70, H = 60;
+    g.fill(rect(L, T, W, H), PAL.terra, { ang: Math.PI / 2, ow: 1.2, out: PAL.rust });
+    g.fill(rect(L + 6, T + 6, W - 12, H - 12), PAL.linen, { ang: 0, ow: 0.8, out: PAL.rust });
+    cast(g, 'dario', L + W / 2 - 2, { s: 0.25, y: T + H - 7, armF: [40, 20], armB: [10, 20], look: 1 });
+    stitchText(g, '2026', L + W / 2, T + H - 1.2, 7.5, { align: 'center', col: PAL.linen, weight: 800 });
+    for (const sd of [-1, 1]) {
+      const cx = L + W / 2 + sd * (W / 2 + 9);
+      g.stem(smooth([[cx, MB - 2], [cx + sd * 3, MB - 26], [cx - sd * 1, MB - 52]], false, 4), PAL.dkgreen, 1.1);
+      for (let i = 0; i < 5; i++) { const v = MB - 8 - i * 10, a = sd > 0 ? -0.5 : Math.PI + 0.5; g.fill(ell(cx + sd * (2 + (i % 2) * 2) + Math.cos(a) * 3, v, 4.2, 1.9, 8, sd > 0 ? -0.6 : 0.6), i % 2 ? PAL.sage : PAL.green, { ang: 0, ow: 0.6 }); }
+    }
+  },
+  /* the leather jacket, hung up in November 2026 */
+  jacket(g, x) {
+    const px = x + 56, top = MB - 64, lth = '#3a3531', seam = '#8a8178';
+    g.fill(rect(px - 2, top, 4, MB - top), PAL.rust, { ang: Math.PI / 2, ow: 1 });
+    g.fill(rect(px - 14, MB - 4, 28, 4), PAL.rust, { ang: 0, ow: 0.9 });
+    g.stem([[px, top + 1], [px + 6, top - 4], [px + 10, top]], PAL.ink, 1.1);
+    const sw = 0.8 * Math.sin(ANIM_T * TAU);
+    g.save(); g.translate(px, top + 4); g.rotate(sw * 0.02);
+    const B = [[-14, 6], [-5, 2], [0, 6], [5, 2], [14, 6], [16, 40], [-16, 40]];
+    for (const sd of [-1, 1]) g.fill(smooth([[sd * 12, 6], [sd * 20, 12], [sd * 23, 38], [sd * 17, 40], [sd * 15, 16]], true, 3), lth, { ang: sd * 1.2, ow: 0.9, out: PAL.ink });
+    g.fill(smooth(B, true, 2), lth, { ang: 1.4, ow: 1, out: PAL.ink });
+    g.fill([[-5, 2], [0, 6], [-3, 18], [-8, 7]], '#4d4743', { ang: 0, ow: 0.7, out: PAL.ink });
+    g.fill([[5, 2], [0, 6], [3, 18], [8, 7]], '#4d4743', { ang: 0, ow: 0.7, out: PAL.ink });
+    g.stem([[1, 8], [1, 39]], seam, 0.9);
+    g.stem([[-15, 34], [15, 34]], seam, 0.7);
+    for (const sd of [-1, 1]) g.stem([[sd * 9, 22], [sd * 13, 26]], seam, 0.7);
+    g.restore();
+  },
   centaur(g, x) { beast(g, x + 60, MB, 'mcentaur', 1, 0.5, [PAL.buff, PAL.rust, PAL.terra]); beast(g, x + 150, MB, 'centaur', -1, 0.5, [PAL.sage, PAL.green, PAL.rust]); },
   microducks(g, x) {
     const d = (dx, o) => { g.save(); g.translate(x + dx, MB); g.scale(0.5, 0.5); MARGIN_BEASTS.microduck(g, [], o); g.restore(); };
@@ -3876,6 +4024,10 @@ const MARGIN_REFS = {
   add('WHERE A SMALL SHIP', 'cave', 1260, 190, [['Claude playing Pokémon on a public stream in 2025, stuck for days in the same cave', 0, 190]], 'Lower border: Claude playing Pokémon on a public stream in 2025, going round in circles in a cave for days.');
   add('HERE THE MACHINE WORKS ALONE', 'claudius', 110, 170, [['Claudius: in Anthropic’s Project Vend (2025), Claude ran the office shop and stocked it with tungsten cubes', 0, 170]], 'Lower border: Claudius, the Claude that ran Anthropic’s office shop in 2025 and filled it with tungsten cubes.');
   add('HERE THE MACHINE STITCHES', 'maker', 1880, 210, [['Maker’s marks: ralgo, and the machine that stitched this cloth', 0, 210]], 'In the lower border at the very end, the makers’ marks: ralgo’s, and the little machine that did the stitching.');
+  add('HERE ANTHROPIC RINGS', 'ants', 1860, 270, [['Ants, each carrying a coin: Anthropic’s ticker is ANT', 0, 270]], 'Lower border: ants, each with a coin, for the ticker.');
+  add('WHERE THE COUNCIL OF CLOTH BEASTS', 'calypso', 330, 200, [['Calypso, the horse Dario Amodei keeps in Italy and talks big decisions over with (TIME, December 2026)', 20, 200]], 'Lower border: Calypso, the horse Dario Amodei keeps in Italy, who he told TIME in December 2026 hears his big decisions first.');
+  add('HERE ANTHROPIC RINGS', 'poty', 560, 130, [['TIME’s 2026 Person of the Year: Dario Amodei, “a prophet of the AI age” (10 December 2026)', 0, 130]], 'Lower border: three weeks later, on 10 December 2026, TIME named Dario Amodei its Person of the Year.');
+  add('HERE GOLD IS GIVEN', 'jacket', 1090, 110, [['Jensen Huang’s leather jacket, hung up when he stepped down as Nvidia’s chief executive (12 November 2026)', 20, 100]], 'Lower border: the leather jacket, hung up when Jensen Huang stepped down as Nvidia’s chief executive in November 2026.');
   add('WHERE THE COUNCIL OF CLOTH BEASTS', 'musedots', 1150, 230, [['Muse, Meta’s personal agent, with its palm-sized charm (8 September 2026)', 0, 60], ['Dots, OpenAI’s always-on agents with cuddly mascots (29 September 2026)', 70, 230]], 'Lower border: Muse and Dots, the cuddly agents Meta and OpenAI launched in September 2026.');
 })();
 
